@@ -1,0 +1,54 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Post
+{% endblock %}
+
+{% block main %}
+    <form action="/post" method="post" enctype=multipart/form-data action="{{ url_for('post') }}">
+
+        <div style="margin: auto; width: 13%;">
+            <input autocomplete="off" autofocus name="title" placeholder="Post Title" type="text" id="title" required>
+            <label for="title" style="margin: 5px;">Post Title</label>
+        </div>
+
+        <div style="display: inline">
+            <input autocomplete="off" autofocus name="number" placeholder="Phone Number(Start with 05)" type="integer" required minlength="10" maxlength="10">
+            <label for="number" style="margin-top: -10px;">Phone Number</label>
+        </div>
+
+        <div style="display: inline">
+            <input autocomplete="off" autofocus name="class2" placeholder="Grade" type="integer" required id="grade" maxlength="2">
+            <label for id="grade" style="margin-top: -10px;">Grade</label>
+        </div>
+
+        <select name="section" placeholder="Curriculum" type="text" style="cursor:pointer;" required>
+            <option disabled selected>Curriculum</option>
+            <option>IGCSE/A-LEVELS</option>
+            <option>SAT/AP</option>
+            <option>Grade 8 or Below</option>
+        </select>
+
+        <br>
+        <br>
+
+        <div>   
+            <input name="photo" type="file" style="cursor:pointer;" accept=".png, .jpg, .jpeg" required>
+        </div>
+
+        <br>
+
+        <div style="display: inline">
+            <textarea autocomplete="off" autofocus name="info" placeholder="Book Description" type="text" rows="3" style="width: 300px;" required></textarea>
+            <label for="info" style="margin-top: -90px; margin-left: -5px;">Book Description</label>
+        </div>
+
+        <div style="display: inline">
+            <textarea autocomplete="off" autofocus name="price" placeholder="Price for each book or whole bundle" type="text" rows="3" style="width: 300px;" required id="price"></textarea>
+            <label for="price" style="margin-top: -90px; margin-left: -5px;">Price</label>
+        </div>
+
+        <br>
+        <button type="submit" >Post</button>
+    </form>
+{% endblock %}

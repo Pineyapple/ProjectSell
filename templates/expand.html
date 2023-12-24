@@ -1,0 +1,30 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Index
+{% endblock %}
+
+{% block main %}
+<div style="border: 1px solid; border-radius: 8px; font-weight: bold; width: 25%; margin: auto;">
+    {% for i in amount %}
+
+                <div> 
+                {{ i["post"] }},
+                {{ i["username"] }} </div>
+                
+                <div>
+                {{ i["price"] }}, </div>
+
+                <div> {{ i["class"] }},
+                {{ i["section"] }} </div>
+
+                <div> <img src="{{ i["image"] }}"> </div>
+
+
+                <div> {{ i["info"] }}</div>
+
+                <div> {{ i["price"] }} </div>
+
+    {% endfor %}   
+</div>     
+{% endblock %}
