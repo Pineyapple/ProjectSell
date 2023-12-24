@@ -7,9 +7,8 @@
 {% block main %}
     <form action="/post" method="post" enctype=multipart/form-data action="{{ url_for('post') }}">
 
-        <div style="margin: auto; width: 13%;">
+        <div style="margin: auto; width: 13%; display: inline;">
             <input autocomplete="off" autofocus name="title" placeholder="Post Title" type="text" id="title" required>
-            <label for="title" style="margin: 5px;">Post Title</label>
         </div>
 
         <div style="display: inline">
@@ -32,7 +31,7 @@
         <br>
         <br>
 
-        <div>   
+        <div style="width: 80%;">   
             <input name="photo" type="file" style="cursor:pointer;" accept=".png, .jpg, .jpeg" required>
         </div>
 
