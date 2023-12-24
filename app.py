@@ -46,12 +46,12 @@ def expand():
         post_id = request.form.get("post_id")
         
         full = db.execute(
-        "SELECT class, section, price, username, post, id, image, info  FROM addicts WHERE id = ?", post_id)
+        "SELECT class, section, number, price, username, post, id, image, info  FROM addicts WHERE id = ?", post_id)
     
         return render_template("expand.html", amount=full)
     else:
         full = db.execute(
-        "SELECT class, section, price, username, post, id, image, info  FROM addicts")
+        "SELECT class, section, number, price, username, post, id, image, info  FROM addicts")
         return render_template("expand.html", amount=full)
 
 
