@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Wassup
+{% endblock %}
+
+{% block main %}
+
+<div class="row">
+    {% for i in amount %}
+        <div class="col">
+            <div style="border: 1px solid; border-radius: 8px; font-weight: bold;">
+                <div> 
+                {{ i["post"] }},
+                {{ i["username"] }} </div>
+                
+                <div>
+                {{ i["price"] }}, </div>
+                <div> {{ i["class"] }},
+                {{ i["section"] }} </div>
+
+                <div>
+                    <li>
+                        <img src="{{ i["image"] }}">
+                    </li>
+                </div>
+			    <div> 
+                    <form action="approvef" method="post">
+                        <input name="post_id" type="hidden" value="{{ i["id"] }}">
+                        <button type="submit">Approve</button> 
+                    </form>
+                </div>
+                <div> 
+                    <form action="decline" method="post">
+                        <input name="post_id" type="hidden" value="{{ i["id"] }}">
+                        <button type="submit">Decline</button> 
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>   
+{% endblock %}

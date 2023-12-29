@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Change
+{% endblock %}
+
+{% block main %}
+    <form action="/change" method="post">
+        <input autocomplete="off" autofocus name="new" placeholder="New Password" type="text">
+        <button type="submit">Submit</button>
+    </form>
+{% endblock %}
