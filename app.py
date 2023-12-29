@@ -58,11 +58,11 @@ def expand():
     if request.method ==  "POST":
         post_id = request.form.get("post_id")
         full = db.execute(
-        "SELECT class, section, number, price, username, post, id, image, info  FROM addicts WHERE id = ?", post_id)
+        "SELECT class, section, number, price, username, post, id, image, info  FROM posters WHERE id = ?", post_id)
         return render_template("expand.html", amount=full)
     else:
         full = db.execute(
-        "SELECT class, section, number, price, username, post, id, image, info  FROM addicts")
+        "SELECT class, section, number, price, username, post, id, image, info  FROM posters")
         return render_template("expand.html", amount=full)
 
 
@@ -71,7 +71,7 @@ def expand():
 def index():
     """Loads the homepage where all the posts are located"""
     full = db.execute(
-        "SELECT class, section, price, username, post, id, image  FROM addicts")
+        "SELECT class, section, price, username, post, id, image  FROM posters")
 
     return render_template("index.html", amount=full)
 
@@ -80,7 +80,7 @@ def index():
 @login_required
 def approve():
     """Loads approve page for the admin only"""
-    full = db.execute("SELECT * FROM addicts2")
+    full = db.execute("SELECT * FROM posters2")
     return render_template("wassup.html", amount=full)
 
 
@@ -93,19 +93,19 @@ def approvef():
         post_id = request.form.get("post_id")
         
         # Gets all the data from the database where the post functions enters the variable into, it basically acts like a temp variable
-        id = db.execute("SELECT user_id FROM addicts2 WHERE id = ?", post_id)[0]["user_id"]
-        number = db.execute("SELECT number FROM addicts2 WHERE id = ?", post_id)[0]["number"]
-        class2 = db.execute("SELECT class FROM addicts2 WHERE id = ?", post_id)[0]["class"]
-        section = db.execute("SELECT section FROM addicts2 WHERE id = ?", post_id)[0]["section"]
-        info = db.execute("SELECT info FROM addicts2 WHERE id = ?", post_id)[0]["info"]
-        price = db.execute("SELECT price FROM addicts2 WHERE id = ?", post_id)[0]["price"]
-        username = db.execute("SELECT username FROM addicts2 WHERE id = ?", post_id)[0]["username"]
-        title = db.execute("SELECT post FROM addicts2 WHERE id = ?", post_id)[0]["post"]
-        file_url = db.execute("SELECT image FROM addicts2 WHERE id = ?", post_id)[0]["image"]
+        id = db.execute("SELECT user_id FROM posters2 WHERE id = ?", post_id)[0]["user_id"]
+        number = db.execute("SELECT number FROM posters2 WHERE id = ?", post_id)[0]["number"]
+        class2 = db.execute("SELECT class FROM posters2 WHERE id = ?", post_id)[0]["class"]
+        section = db.execute("SELECT section FROM posters2 WHERE id = ?", post_id)[0]["section"]
+        info = db.execute("SELECT info FROM posters2 WHERE id = ?", post_id)[0]["info"]
+        price = db.execute("SELECT price FROM posters2 WHERE id = ?", post_id)[0]["price"]
+        username = db.execute("SELECT username FROM posters2 WHERE id = ?", post_id)[0]["username"]
+        title = db.execute("SELECT post FROM posters2 WHERE id = ?", post_id)[0]["post"]
+        file_url = db.execute("SELECT image FROM posters2 WHERE id = ?", post_id)[0]["image"]
         
         # Free up the database
-        db.execute("DELETE FROM addicts2 WHERE id = ?", post_id)
-        db.execute("INSERT INTO addicts (user_id, number, class, section, info, price, username, post, image)  VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", id, number, class2, section, info, price, username, title, file_url)
+        db.execute("DELETE FROM posters2 WHERE id = ?", post_id)
+        db.execute("INSERT INTO posters (user_id, number, class, section, info, price, username, post, image)  VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", id, number, class2, section, info, price, username, title, file_url)
         
         return redirect("/approve")
     else:
@@ -120,7 +120,7 @@ def decline():
         
         post_id = request.form.get("post_id")
         
-        db.execute("DELETE FROM addicts2 WHERE id = ?", post_id)
+        db.execute("DELETE FROM posters2 WHERE id = ?", post_id)
         return redirect("/approve")
     else: 
         return render_template("wassup.html")
@@ -163,7 +163,7 @@ def post():
         
         # The image url is taken from the s3 bucket, and served through cloudfront, since it's public I can simply just use the public URL to access the images
         file_url = "https://dzbj4tkymsnw2.cloudfront.net/resized-"+str(img3.filename)
-        db.execute("INSERT INTO addicts2 (user_id, number, class, section, info, price, username, post, image)  VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", id, number, class2, section, info, price, username, title, file_url)
+        db.execute("INSERT INTO posters2 (user_id, number, class, section, info, price, username, post, image)  VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", id, number, class2, section, info, price, username, title, file_url)
 
         return redirect("/")
     else:
@@ -177,14 +177,14 @@ def search():
     if request.method == "POST":
         title = request.form.get("keys")
         
-        query = "SELECT class, section, price, username, post, id, image FROM addicts WHERE post LIKE ?"
+        query = "SELECT class, section, price, username, post, id, image FROM posters WHERE post LIKE ?"
         params = ('%' + title + '%',)
         full = db.execute(query, params)
         
         return render_template("index.html", amount=full)
     else:
         full = db.execute(
-            "SELECT class, section, price, username, post, id, image  FROM addicts")
+            "SELECT class, section, price, username, post, id, image  FROM posters")
         return render_template("index.html", amount=full)
 
 
@@ -198,18 +198,18 @@ def filter():
         
         # Different possibilities of what could've been chosen by the user
         if not class2:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM addicts WHERE section = ?", section)
+            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE section = ?", section)
         if not section:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM addicts WHERE class = ?", class2)
+            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE class = ?", class2)
         if not section and not class2:
-            full = db.execute("SELECT class, section, price, username, post, id, image  FROM addicts")
+            full = db.execute("SELECT class, section, price, username, post, id, image  FROM posters")
         else:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM addicts WHERE class = ? AND section = ?", class2, section)
+            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE class = ? AND section = ?", class2, section)
             
         return render_template("index.html", amount=full)
     else:
         full = db.execute(
-            "SELECT class, section, price, username, post, id, image  FROM addicts")
+            "SELECT class, section, price, username, post, id, image  FROM posters")
         return render_template("index.html", amount=full)
 
 # Shows history of the logged in user's posts
@@ -218,7 +218,7 @@ def filter():
 def history():
     """Show history of posts"""
     
-    table = db.execute("SELECT * FROM addicts WHERE user_id = ?", session["user_id"])
+    table = db.execute("SELECT * FROM posters WHERE user_id = ?", session["user_id"])
     return render_template("history.html", amount=table)
 
 # Login function
@@ -314,11 +314,11 @@ def remove():
         if not title:
             return apology("No Title Given")
 
-        db.execute("DELETE FROM addicts WHERE post = ? AND user_id = ?", title, id)
+        db.execute("DELETE FROM posters WHERE post = ? AND user_id = ?", title, id)
 
         return redirect("/")
     else:
-        amount = db.execute("SELECT post FROM addicts WHERE user_id = ?", session["user_id"])
+        amount = db.execute("SELECT post FROM posters WHERE user_id = ?", session["user_id"])
         return render_template("remove.html", amount=amount)
 
 
