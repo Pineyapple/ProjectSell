@@ -16,7 +16,8 @@ This website works on mobile.
   + AWS (S3, CloudFront, Lambda)
   + SQLite
 
-### Files
+
+### Files:
   `app.py`: This is where all the python code is written, it contains all the main functions.
   
   `helpers.py`: contains other functions that aren't what really happens in the background, and would take up space.
@@ -33,24 +34,26 @@ This website works on mobile.
 
   `Background lambda function`: This function isn't in the files and folders list because it's in the AWS site, this function takes the image uploaded to the S3 bucket then resizes it and puts in another bucket.
 
-### How it works.
-    When a user logs in, they can navigate to the posts tab where they have to enter all the required information,
+
+### How it works:
+    - When a user logs in, they can navigate to the posts tab where they have to enter all the required information,
     this information is stored into the posters2 table temporarily, while the image uploaded 
     gets sent to the AWS S3 bucket and gets resized using the Lambda function.
     
-    The admin now gets a chance to look at the post information and image then decide whether to approve it or decline the post,
+    - The admin now gets a chance to look at the post information and image then decide whether to approve it or decline the post,
     if approved the information
     from the posters2 table is transferred to the posters table to  
     stay there permanently(until deleted).
     
-    Now the post will be shown on the homepage(there can be a total of 6 posts in one line and then the 7th post gets put under and it goes on)
+    - Now the post will be shown on the homepage(there can be a total of 6 posts in one line and then the 7th post gets put under and it goes on)
     the post can be expanded for more details,
     you can also filter the posts and   
     search for specific keywords, this is done by using the WHERE and LIKE properties for SQLQueries.
     
-    Other functions like removing post, looking at post history and changing passwords are also available
+    - Other functions like removing post, looking at post history and changing passwords are also available
 
-## comments by me, the creator.
+
+## comments by me, the creator:
 
   >This project is still in early development, I hope to make it into a bigger thing, currently I only have 2 classmates trying the webapp, I'll introduce it to the rest of my class/school later on.
   >I tried to keep the ui of the website to be quite minimalistic because not only am I still a beginner at CSS, but also I felt like it would be too distracting to work on fancy ui for a book posting website.
