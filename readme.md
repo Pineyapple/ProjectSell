@@ -4,7 +4,7 @@
 This platform allows students at my school to post their used books that they don't need for sale.
 To make a post you'll need provide an image of the books, description and price. You'll also need to put in your phone number, class, and your name will be automatically enetered from your account credentials.
 
-![hi](https://imgur.com/a/zkSDyfb)
+![hi](static/new2/cs50_final.PNG)
 
 
 ### What the program uses:
