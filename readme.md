@@ -45,7 +45,7 @@ This website works on mobile.
     from the posters2 table is transferred to the posters table to  
     stay there permanently(until deleted).
     
-    - Now the post will be shown on the homepage(there can be a total of 6 posts in one line and then the 7th post gets put under and it goes on)
+    - Now the post will be shown on the homepage(maximum of 6 posts per line, outline adapated to number)
     the post can be expanded for more details,
     you can also filter the posts and   
     search for specific keywords, this is done by using the WHERE and LIKE properties for SQLQueries.
@@ -53,7 +53,7 @@ This website works on mobile.
     - Other functions like removing post, looking at post history and changing passwords are also available
 
 
-## comments by me, the creator:
+## Comments by me:
 
   >This project is still in early development, I hope to make it into a bigger thing, currently I only have 2 classmates trying the webapp, I'll introduce it to the rest of my class/school later on.
   >I tried to keep the ui of the website to be quite minimalistic because not only am I still a beginner at CSS, but also I felt like it would be too distracting to work on fancy ui for a book posting website.
@@ -61,6 +61,6 @@ This website works on mobile.
   >I was going to just use local storage to store images but then after I learned the hardway that putting my webapp on the cloud is hard and would require money, and that stuff like render.com with github can't
   >store files, I had to look for other way, thankfully I have the AWS free tier, and I'm glad that I learned how to use it, it seems really useful.
     
-## Credit
+## Credit:
   Anas Obayd 
   
