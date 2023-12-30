@@ -31,6 +31,6 @@ Background lambda function: This function isn't in the files and folders list be
 ### How it works.
     When a user logs in, they can navigate to the posts tab where they have to enter all the required information, this information is stored into the posters2 table temporarily, while the image uploaded  gets sent to the AWS S3 bucket and gets resized using the Lambda function.
     The admin now gets a chance to look at the post information and image then decide whether to approve it or decline the post, if approved the information from the posters2 table is transferred to the posters table to stay there permanently(until deleted).
-    Now the post will be shown on the homepage and can be expanded for more details, you can also filter the posts and search for specific keywords, this is done by using the WHERE and LIKE properties for SQLQueries.
+    Now the post will be shown on the homepage(there can be a total of 6 posts in one line and then the 7th post gets put under and it goes on) and can be expanded for more details, you can also filter the posts and search for specific keywords, this is done by using the WHERE and LIKE properties for SQLQueries.
     Other functions like removing post, looking at post history and changing passwords are also available
     
