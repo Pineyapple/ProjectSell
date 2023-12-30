@@ -17,19 +17,19 @@ This website works on mobile.
   + SQLite
 
 ### Files
-  `app.py`: This is where all the python code is written, 
-  helpers.py: contains other functions that aren't what really happens in the background, and would take up space
-  project.db: A database containing the users table which has all the credentials of the users
+  `app.py`: This is where all the python code is written, it contains all the main functions.
+  `helpers.py`: contains other functions that aren't what really happens in the background, and would take up space.
+  `project.db`: A database containing the users table which has all the credentials of the users
               the posters table which contains all the post information that is displayed
               the posters2 table which holds post information temporarily until an admin approves it.
 
-requirements.txt: Contains the modules needed to run the app.
+`requirements.txt`: Contains the modules needed to run the app.
 
-templates folder: Has all the html files.
+`templates` folder: Has all the html files.
 
-static folder: Stores any images that could be used to display stuff like logos.
+`static` folder: Stores any images that could be used to display stuff like logos.
 
-Background lambda function: This function isn't in the files and folders list because it's in the AWS site, this function takes the image uploaded to the S3 bucket then resizes it and puts in another bucket.
+`Background lambda function`: This function isn't in the files and folders list because it's in the AWS site, this function takes the image uploaded to the S3 bucket then resizes it and puts in another bucket.
 
 ### How it works.
     When a user logs in, they can navigate to the posts tab where they have to enter all the required information,
