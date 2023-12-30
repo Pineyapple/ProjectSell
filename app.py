@@ -194,17 +194,9 @@ def filter():
     """Filters posts, found in index"""
     if request.method == "POST":
         class2 = request.form.get("class")
-        section = request.form.get("section")
         
         # Different possibilities of what could've been chosen by the user
-        if not class2:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE section = ?", section)
-        if not section:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE class = ?", class2)
-        if not section and not class2:
-            full = db.execute("SELECT class, section, price, username, post, id, image  FROM posters")
-        else:
-            full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE class = ? AND section = ?", class2, section)
+        full = db.execute("SELECT class, section, price, username, post, id, image FROM posters WHERE class = ?", class2)
             
         return render_template("index.html", amount=full)
     else:
