@@ -11,13 +11,13 @@ This website works on mobile.
 
 
 ### What the program uses:
-  Python/Flask
-  HTML
-  AWS (S3, CloudFront, Lambda)
-  SQLite
+  + Python/Flask
+  + HTML
+  + AWS (S3, CloudFront, Lambda)
+  + SQLite
 
 ### Files
-  app.py: This is where all the python code is written, 
+  `app.py`: This is where all the python code is written, 
   helpers.py: contains other functions that aren't what really happens in the background, and would take up space
   project.db: A database containing the users table which has all the credentials of the users
               the posters table which contains all the post information that is displayed
