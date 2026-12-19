@@ -32,8 +32,7 @@ def after_request(response):
 
 # Access keys for a user than can access the S3 buckets
 s3 = boto3.client('s3',
-                  aws_access_key_id = "AKIAXYA2NQ6JO7F5KWGJ",
-                  aws_secret_access_key = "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",
+
                   )
 BUCKET_NAME = "projectsell-bucket"
 
