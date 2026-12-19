@@ -161,7 +161,7 @@ def post():
             return apology("No Title")
         
         # The image url is taken from the s3 bucket, and served through cloudfront, since it's public I can simply just use the public URL to access the images
-        file_url = "https://dzbj4tkymsnw2.cloudfront.net/resized-"+str(img3.filename)
+        file_url = "
         db.execute("INSERT INTO posters2 (user_id, number, class, section, info, price, username, post, image)  VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)", id, number, class2, section, info, price, username, title, file_url)
 
         return redirect("/")
